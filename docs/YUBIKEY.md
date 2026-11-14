@@ -33,7 +33,7 @@ ykman piv keys generate -a ECCP256 --pin-policy NEVER --touch-policy NEVER 9e pu
 ykman piv certificates generate -s "CN=SSH-GitHub-5C-NANO" 9e pubkey_5c_nano.pem
 ```
 
-**Convertit la clé publique au format OpenSSH**
+**Convertir la clé publique au format OpenSSH**
 
 ```bash
 ssh-keygen -i -m PKCS8 -f pubkey_5c_nano.pem > ~/.ssh/id_yubikey_5c_nano.pub
