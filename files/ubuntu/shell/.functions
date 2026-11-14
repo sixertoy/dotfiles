@@ -1,0 +1,9 @@
+# bash — à sourcer, ne pas exécuter.
+
+pdf-merge() {
+  if [ "$#" -lt 2 ]; then
+    echo "Usage : pdf-merge entree1.pdf entree2.pdf [entree3.pdf ...] sortie.pdf"
+    return 1
+  fi
+  pdfunite "$@"
+}

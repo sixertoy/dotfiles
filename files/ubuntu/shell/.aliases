@@ -16,3 +16,6 @@ alias l="ls -CF"
 
 # List only directories
 alias dir="ls -lF | grep --color=never '^d'"
+
+# Merge de fichiers PDF
+# alias pdf-merge="pdfunite"

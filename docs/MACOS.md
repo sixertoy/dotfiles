@@ -88,7 +88,7 @@ Appliqué automatiquement par `./install/setup.sh macos` via `ensure_config_maco
 
 Installés automatiquement par `./install/setup.sh macos` depuis :
 
-[`files/macos/packages.ini`](../files/macos/packages.ini) — `[cli]` (formulae) et `[gui]` (casks)
+[`files/macos/packages.ini`](../files/macos/packages.ini) — `[cli]` (formulae), `[gui]` (casks) et `[curl]` (scripts d’install)
 
 - [x] **Installer Rosetta 2 (nécessaire pour Steam)**
 

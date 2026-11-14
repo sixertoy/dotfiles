@@ -10,9 +10,9 @@
 [ -d /sys/firmware/efi ] && echo "Session EFI" || echo "Session non-EFI"
 ```
 
-## Applications (Cli / GUI)
+## Applications (Cli / GUI / Curl)
 
- voir le fichier [`files/ubuntu/packages.ini`](../files/ubuntu/packages.ini)
+ voir le fichier [`files/ubuntu/packages.ini`](../files/ubuntu/packages.ini) — `[cli]`, `[gui]` et `[curl]`
 
 ## Applications
 

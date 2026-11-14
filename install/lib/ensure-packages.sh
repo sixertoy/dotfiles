@@ -1,5 +1,37 @@
 # shellcheck shell=bash
-# Installe les paquets OS (apt Ubuntu / brew macOS) depuis packages.ini [cli]/[gui]
+# Installe les paquets OS (apt Ubuntu / brew macOS) et scripts curl
+# depuis packages.ini [cli] / [gui] / [curl]
+
+# [curl] : une ligne = "<commande> <url_script>"
+# Skip si `command -v <commande>` réussit, sinon curl -fsSL <url> | bash
+_ensure_packages_curl() {
+  local list_file="$1"
+  local entries=()
+  local entry cmd url
+
+  parse_ini_section "$list_file" curl entries || return 1
+
+  if [[ ${#entries[@]} -eq 0 ]]; then
+    log_info "curl : aucune entrée dans packages.ini"
+    return 0
+  fi
+
+  log_info "curl : ${#entries[@]} script(s) depuis packages.ini"
+  for entry in "${entries[@]}"; do
+    read -r cmd url _ <<<"$entry"
+    if [[ -z "$cmd" || -z "$url" ]]; then
+      log_err "Entrée [curl] invalide (attendu: <commande> <url>) : $entry"
+      return 1
+    fi
+    if command -v "$cmd" >/dev/null 2>&1; then
+      log_ok "$cmd déjà présent — skip"
+      continue
+    fi
+    log_info "Installation via curl : $cmd ($url)"
+    curl -fsSL "$url" | bash
+    log_ok "$cmd installé."
+  done
+}
 
 _ensure_packages_ubuntu() {
   local list_file="${DOTFILES_ROOT}/files/ubuntu/packages.ini"
@@ -18,6 +50,8 @@ _ensure_packages_ubuntu() {
   sudo apt-get update
   sudo apt-get install -y -- "${packages[@]}"
   log_ok "Paquets apt installés."
+
+  _ensure_packages_curl "$list_file"
 }
 
 _ensure_packages_macos() {
@@ -45,6 +79,8 @@ _ensure_packages_macos() {
     brew install --cask "${gui[@]}"
   fi
   log_ok "Paquets Homebrew installés."
+
+  _ensure_packages_curl "$list_file"
 }
 
 ensure_packages() {
