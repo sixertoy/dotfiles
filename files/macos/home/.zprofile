@@ -9,3 +9,5 @@ elif [[ -x /usr/local/bin/brew ]]; then
 fi
 
 export HOMEBREW_BUNDLE_FILE_GLOBAL="${HOMEBREW_BUNDLE_FILE_GLOBAL:-$HOME/.Brewfile}"
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
